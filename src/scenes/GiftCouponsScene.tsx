@@ -79,19 +79,19 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
             <div className="coupon-box-face right" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💖</div>
           </motion.div>
 
-          <motion.div
-            className="coupon-box-base"
-            animate={baseAnimation}
-            transition={{ duration: reducedMotion ? 0.1 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <div className="coupon-box-face front" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎂</div>
-            <div className="coupon-box-face back" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💛</div>
-            <div className="coupon-box-face left" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>✨</div>
-            <div className="coupon-box-face right" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎀</div>
-            <div className="coupon-box-face top" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💝</div>
-            <div className="coupon-box-face bottom" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💖</div>
-          </motion.div>
+            <motion.div
+              className="coupon-box-base"
+              animate={baseAnimation}
+              transition={{ duration: reducedMotion ? 0.1 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <div className="coupon-box-face front" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎂</div>
+              <div className="coupon-box-face back" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎁</div>
+              <div className="coupon-box-face left" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎈</div>
+              <div className="coupon-box-face right" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🧁</div>
+              <div className="coupon-box-face top" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎊</div>
+              <div className="coupon-box-face bottom" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>✨</div>
+            </motion.div>
         </div>
       ) : (
         <AnimatePresence>
@@ -106,13 +106,6 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
             <div className="gift-card-emoji" aria-hidden="true">{coupon.emoji}</div>
             <h3 className="serif">{coupon.title}</h3>
             <p className="handwriting">{coupon.detail}</p>
-            <motion.div
-              className="gift-card-tag"
-              initial={{ opacity: 0, rotate: -10 }}
-              animate={{ opacity: 1, rotate: 0 }}
-            >
-              <span className="handwriting">A little promise from Vipin 💛</span>
-            </motion.div>
           </motion.div>
         </AnimatePresence>
       )}
