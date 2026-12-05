@@ -149,7 +149,7 @@ export const birthday: BirthdayConfig = {
   introTitle: 'Vipin made a little birthday world for Nupur Ma\'am…',
   introText: `Eight months. April to December. In makerspace time, that's a lifetime of servos, sensors, stolen PPT slides, and countless "Ma'am, why won't this work?" moments.
 
-You've been the calm in the chaos. The listener before the guide. The "did you eat?" in the middle of deadlines. The raised eyebrow at my borrowed slide designs. The laughter that makes 9-to-5 feel like home.
+You've been the calm in the chaos. The listener before the guide. The "did you eat?" in the middle of deadlines. The raised eyebrow at my borrowed slide designs. The laughter that makes 8-to-4 feel like home.
 
 This isn't a grand gesture. It's a small corner of the internet where I wanted to say things properly — with the time and care they deserve.
 
@@ -213,7 +213,7 @@ Happy Birthday, Ma'am. Thank you for everything.`,
       'Eight months since April. Feels like years — the good kind.',
       'I didn\'t expect, when I joined the makerspace, to find someone who\'d become the person I bring every stuck servo, every fried board, every "Ma\'am, why won\'t this work?" to. You\'ve listened to all of it. The complaints. The wild robotics plans that stalled at the chassis stage. The PPT presentations where I... may have borrowed your slide designs more than once (my class grades thanked you; your raised eyebrow said you knew).',
       'You never said "figure it out yourself." You said: "Let\'s look at it together." And you solved it. Every time. Without making me feel small for asking.',
-      'The lab runs morning to afternoon, but your impact doesn\'t clock out. It\'s in the patience you taught me when I wanted to rush. The "what if we try this?" instead of "you did it wrong." The "did you eat?" check in the middle of chaos. The way you remember every project\'s details. The jokes, the leg-pulling, the laughter that makes the space feel like home instead of just a workspace.',
+      'The lab runs 8 to 4, but your impact doesn\'t clock out. It\'s in the patience you taught me when I wanted to rush. The "what if we try this?" instead of "you did it wrong." The "did you eat?" check in the middle of chaos. The way you remember every project\'s details. The jokes, the leg-pulling, the laughter that makes the space feel like home instead of just a workspace.',
       'You\'ve been guide, sounding board, problem-solver, PPT inspiration, and the calm center of more chaotic days than I can count.',
       'Thank you for all of it. For the guidance. The listening. The solutions. The stolen slide layouts. The robotics dreams we talked through. The laughs. The "proud of you" that means everything.',
       'Still learning from you. Always.',
@@ -297,7 +297,7 @@ Happy Birthday, Ma'am. Thank you for everything.`,
     {
       id: 'balance',
       title: 'Balance: Work & Human',
-      story: 'Morning coffee. "Did you eat?" checks. The lab runs 9–5, but you make it feel like home all day.',
+      story: 'Morning coffee. "Did you eat?" checks. The lab runs 8 to 4, but you make it feel like home all day.',
       emoji: '☕',
     },
     {
