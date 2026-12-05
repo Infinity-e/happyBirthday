@@ -8,17 +8,6 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { sounds } from '../audio/soundEngine'
 import type { GiftCouponConfig } from '../data/birthday'
 
-const gradientStyles = [
-  'linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #FECFEF 100%)',
-  'linear-gradient(135deg, #A8E6CF 0%, #DCEDC1 50%, #FFD3B6 100%)',
-  'linear-gradient(135deg, #FFD3B6 0%, #FFAAAA 50%, #FF8C94 100%)',
-  'linear-gradient(135deg, #C9E4FF 0%, #A8D0E6 50%, #FFD3B6 100%)',
-  'linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 50%, #E0C3FC 100%)',
-  'linear-gradient(135deg, #FFF0B2 0%, #FFD3B6 50%, #FFAAAA 100%)',
-  'linear-gradient(135deg, #B2FEFA 0%, #0ED2F7 50%, #B2FEFA 100%)',
-  'linear-gradient(135deg, #FAD0C4 0%, #FFD1FF 50%, #FAD0C4 100%)',
-]
-
 interface GiftBoxItemProps {
   coupon: GiftCouponConfig
   index: number
@@ -31,7 +20,6 @@ interface GiftBoxItemProps {
 function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn }: GiftBoxItemProps) {
   const isOpened = openedIds.includes(coupon.id)
   const [localState, setLocalState] = useState<'closed' | 'opening' | 'opened'>('closed')
-  const cardGradient = gradientStyles[index % gradientStyles.length]
 
   const handleClick = () => {
     if (isOpened || localState !== 'closed') return
@@ -50,7 +38,7 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: index * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6, scale: 1.015, boxShadow: '0 20px 40px -10px rgba(0,0,0,0.15)' }}
+      whileHover={{ y: -6 }}
       whileTap={{ scale: 0.98 }}
       onClick={handleClick}
       role="button"
@@ -59,28 +47,27 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
       aria-label={coupon.title}
       aria-expanded={isOpened || localState === 'opened'}
       style={{
-        background: isOpened ? 'var(--paper)' : cardGradient,
-        borderRadius: 20,
-        padding: '28px 24px',
-        boxShadow: '0 8px 30px -8px rgba(0,0,0,0.08)',
-        border: '1px solid rgba(255,255,255,0.3)',
-        position: 'relative',
-        overflow: 'hidden',
-        cursor: 'pointer',
-        minHeight: 200,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        textAlign: 'center',
+        perspective: '1000px',
       }}
     >
       {!isOpened && localState === 'closed' ? (
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          style={{ width: '100%' }}
+          className="gift-box-closed paper paper-stitched"
+          initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            width: '100%',
+            minHeight: 200,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '32px 24px',
+            cursor: 'pointer',
+            transformStyle: 'preserve-3d',
+          }}
         >
           <div
             className="coupon-emoji"
@@ -88,7 +75,8 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
               fontSize: '4rem',
               lineHeight: 1,
               marginBottom: 16,
-              filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))',
+              filter: 'drop-shadow(0 4px 12px rgba(232,143,167,0.2))',
+              display: 'inline-block',
             }}
             aria-hidden="true"
           >
@@ -99,7 +87,7 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
             style={{
               fontSize: '1.4rem',
               fontWeight: 600,
-              color: '#2D2D2D',
+              color: 'var(--ink)',
               marginBottom: 12,
               lineHeight: 1.3,
             }}
@@ -109,45 +97,50 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
           <motion.div
             className="tap-hint"
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: [0.6, 1, 0.6], y: [0, -4, 0] }}
+            animate={{ opacity: [0.5, 1, 0.5], y: [0, -4, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             style={{
-              fontSize: '0.85rem',
-              color: 'rgba(45,45,45,0.5)',
+              fontSize: '0.9rem',
+              color: 'var(--ink-soft)',
               fontFamily: 'var(--font-hand-readable)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
             }}
           >
-            Tap to open 🎁
+            <span className="bounce">🎁</span>
+            Tap to open
           </motion.div>
         </motion.div>
       ) : (
         <AnimatePresence>
           <motion.div
             key={coupon.id}
-            className="gift-card-modern"
+            className="gift-card paper paper-stitched opened"
             initial={{ opacity: 0, scale: 0.85, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: -20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             style={{
               width: '100%',
-              background: 'var(--paper)',
-              borderRadius: 20,
-              padding: '28px 24px',
-              boxShadow: '0 12px 40px -10px rgba(0,0,0,0.12)',
-              border: '1px solid rgba(245,199,210,0.3)',
+              minHeight: 200,
+              padding: '32px 24px',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center',
+              textAlign: 'center',
               position: 'relative',
-              overflow: 'hidden',
             }}
           >
             <div
-              className="gift-card-emoji"
+              className="gift-card-emoji float-gentle"
               style={{
                 fontSize: '3.5rem',
                 lineHeight: 1,
                 marginBottom: 16,
                 display: 'inline-block',
-                animation: 'float 3s ease-in-out infinite',
               }}
               aria-hidden="true"
             >
@@ -172,6 +165,7 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
                 lineHeight: 1.6,
                 color: 'var(--ink)',
                 marginBottom: 20,
+                maxWidth: '90%',
               }}
             >
               {coupon.detail}
@@ -182,14 +176,15 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                padding: '10px 16px',
+                padding: '10px 18px',
                 background: 'linear-gradient(135deg, var(--blush), var(--rose))',
                 borderRadius: 50,
                 color: 'white',
-                fontSize: '0.85rem',
+                fontSize: '0.9rem',
                 fontWeight: 500,
                 fontFamily: 'var(--font-hand-readable)',
                 boxShadow: '0 4px 14px -4px rgba(232,143,167,0.5)',
+                border: '1px solid rgba(255,255,255,0.2)',
               }}
             >
               <span style={{ fontFamily: 'var(--font-hand)' }}>From Vipin 💛</span>
@@ -225,7 +220,7 @@ export function GiftCouponsScene() {
         subtitle="Eight small promises. No strings. No pressure. Just little ways I'd love to show appreciation — if and when you'd enjoy them."
       />
 
-      <div className="gift-coupons-grid" style={{ marginTop: 24 }} role="list" aria-label="Birthday gifts">
+      <div className="gift-coupons-grid card-grid cols-2" style={{ marginTop: 24 }} role="list" aria-label="Birthday gifts">
         {config.coupons.map((coupon, i) => (
           <GiftBoxItem
             key={coupon.id}

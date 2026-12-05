@@ -1827,6 +1827,16 @@ a:focus:not(:focus-visible) {
   50% { opacity: 1; transform: scale(1.1); }
 }
 
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
@@ -1834,6 +1844,8 @@ a:focus:not(:focus-visible) {
 .float-anim { animation: float-y 5s ease-in-out infinite; }
 .sway-anim { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
 .twinkle-anim { animation: twinkle 3s ease-in-out infinite; }
+.float-gentle { animation: float-gentle 3s ease-in-out infinite; }
+.bounce { animation: bounce 1.5s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
