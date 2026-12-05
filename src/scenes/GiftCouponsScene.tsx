@@ -170,25 +170,6 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
             >
               {coupon.detail}
             </p>
-            <div
-              className="gift-card-tag"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '10px 18px',
-                background: 'linear-gradient(135deg, var(--blush), var(--rose))',
-                borderRadius: 50,
-                color: 'white',
-                fontSize: '0.9rem',
-                fontWeight: 500,
-                fontFamily: 'var(--font-hand-readable)',
-                boxShadow: '0 4px 14px -4px rgba(232,143,167,0.5)',
-                border: '1px solid rgba(255,255,255,0.2)',
-              }}
-            >
-              <span style={{ fontFamily: 'var(--font-hand)' }}>From Vipin 💛</span>
-            </div>
           </motion.div>
         </AnimatePresence>
       )}
