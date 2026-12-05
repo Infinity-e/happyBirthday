@@ -8,6 +8,17 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { sounds } from '../audio/soundEngine'
 import type { GiftCouponConfig } from '../data/birthday'
 
+const gradientStyles = [
+  'linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #FECFEF 100%)',
+  'linear-gradient(135deg, #A8E6CF 0%, #DCEDC1 50%, #FFD3B6 100%)',
+  'linear-gradient(135deg, #FFD3B6 0%, #FFAAAA 50%, #FF8C94 100%)',
+  'linear-gradient(135deg, #C9E4FF 0%, #A8D0E6 50%, #FFD3B6 100%)',
+  'linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 50%, #E0C3FC 100%)',
+  'linear-gradient(135deg, #FFF0B2 0%, #FFD3B6 50%, #FFAAAA 100%)',
+  'linear-gradient(135deg, #B2FEFA 0%, #0ED2F7 50%, #B2FEFA 100%)',
+  'linear-gradient(135deg, #FAD0C4 0%, #FFD1FF 50%, #FAD0C4 100%)',
+]
+
 interface GiftBoxItemProps {
   coupon: GiftCouponConfig
   index: number
@@ -17,21 +28,10 @@ interface GiftBoxItemProps {
   soundOn: boolean
 }
 
-function getLidAnimation(state: 'closed' | 'opening' | 'opened') {
-  if (state === 'opening') return { rotateX: -120, y: -20 }
-  if (state === 'opened') return { rotateX: -140, y: -30 }
-  return { rotateX: 0, y: 0 }
-}
-
-function getBaseAnimation(state: 'closed' | 'opening' | 'opened') {
-  if (state === 'opening') return { scale: 1.05, y: -5 }
-  if (state === 'opened') return { scale: 1, y: 0 }
-  return { scale: 1, y: 0 }
-}
-
 function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn }: GiftBoxItemProps) {
   const isOpened = openedIds.includes(coupon.id)
   const [localState, setLocalState] = useState<'closed' | 'opening' | 'opened'>('closed')
+  const cardGradient = gradientStyles[index % gradientStyles.length]
 
   const handleClick = () => {
     if (isOpened || localState !== 'closed') return
@@ -41,11 +41,8 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
       setLocalState('opened')
       if (soundOn) sounds.unfold()
       onOpen(coupon.id)
-    }, reducedMotion ? 100 : 800)
+    }, reducedMotion ? 100 : 600)
   }
-
-  const lidAnimation = getLidAnimation(localState)
-  const baseAnimation = getBaseAnimation(localState)
 
   return (
     <motion.div
@@ -53,59 +50,150 @@ function GiftBoxItem({ coupon, index, onOpen, openedIds, reducedMotion, soundOn 
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: index * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -8, scale: 1.02 }}
+      whileHover={{ y: -6, scale: 1.015, boxShadow: '0 20px 40px -10px rgba(0,0,0,0.15)' }}
+      whileTap={{ scale: 0.98 }}
       onClick={handleClick}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleClick()}
       aria-label={coupon.title}
       aria-expanded={isOpened || localState === 'opened'}
+      style={{
+        background: isOpened ? 'var(--paper)' : cardGradient,
+        borderRadius: 20,
+        padding: '28px 24px',
+        boxShadow: '0 8px 30px -8px rgba(0,0,0,0.08)',
+        border: '1px solid rgba(255,255,255,0.3)',
+        position: 'relative',
+        overflow: 'hidden',
+        cursor: 'pointer',
+        minHeight: 200,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
+      }}
     >
       {!isOpened && localState === 'closed' ? (
-        <div className="gift-coupon-box" style={{ perspective: '1000px', cursor: 'pointer' }}>
-          <motion.div
-            className="coupon-box-lid"
-            animate={lidAnimation}
-            transition={{ duration: reducedMotion ? 0.1 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          style={{ width: '100%' }}
+        >
+          <div
+            className="coupon-emoji"
             style={{
-              transformOrigin: 'bottom center',
-              transformStyle: 'preserve-3d',
+              fontSize: '4rem',
+              lineHeight: 1,
+              marginBottom: 16,
+              filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))',
+            }}
+            aria-hidden="true"
+          >
+            {coupon.emoji}
+          </div>
+          <h3
+            className="serif"
+            style={{
+              fontSize: '1.4rem',
+              fontWeight: 600,
+              color: '#2D2D2D',
+              marginBottom: 12,
+              lineHeight: 1.3,
             }}
           >
-            <div className="coupon-box-face top" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎁</div>
-            <div className="coupon-box-face front" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>{coupon.emoji}</div>
-            <div className="coupon-box-face back" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎀</div>
-            <div className="coupon-box-face left" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💝</div>
-            <div className="coupon-box-face right" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>💖</div>
+            {coupon.title}
+          </h3>
+          <motion.div
+            className="tap-hint"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: [0.6, 1, 0.6], y: [0, -4, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{
+              fontSize: '0.85rem',
+              color: 'rgba(45,45,45,0.5)',
+              fontFamily: 'var(--font-hand-readable)',
+            }}
+          >
+            Tap to open 🎁
           </motion.div>
-
-            <motion.div
-              className="coupon-box-base"
-              animate={baseAnimation}
-              transition={{ duration: reducedMotion ? 0.1 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <div className="coupon-box-face front" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎂</div>
-              <div className="coupon-box-face back" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎁</div>
-              <div className="coupon-box-face left" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎈</div>
-              <div className="coupon-box-face right" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🧁</div>
-              <div className="coupon-box-face top" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>🎊</div>
-              <div className="coupon-box-face bottom" style={{ background: `linear-gradient(135deg, var(--blush), var(--rose))`, border: '2px solid var(--gold)' }}>✨</div>
-            </motion.div>
-        </div>
+        </motion.div>
       ) : (
         <AnimatePresence>
           <motion.div
             key={coupon.id}
-            className="gift-card paper paper-stitched opened"
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            className="gift-card-modern"
+            initial={{ opacity: 0, scale: 0.85, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: -20 }}
+            exit={{ opacity: 0, scale: 0.85, y: -20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              width: '100%',
+              background: 'var(--paper)',
+              borderRadius: 20,
+              padding: '28px 24px',
+              boxShadow: '0 12px 40px -10px rgba(0,0,0,0.12)',
+              border: '1px solid rgba(245,199,210,0.3)',
+              position: 'relative',
+              overflow: 'hidden',
+            }}
           >
-            <div className="gift-card-emoji" aria-hidden="true">{coupon.emoji}</div>
-            <h3 className="serif">{coupon.title}</h3>
-            <p className="handwriting">{coupon.detail}</p>
+            <div
+              className="gift-card-emoji"
+              style={{
+                fontSize: '3.5rem',
+                lineHeight: 1,
+                marginBottom: 16,
+                display: 'inline-block',
+                animation: 'float 3s ease-in-out infinite',
+              }}
+              aria-hidden="true"
+            >
+              {coupon.emoji}
+            </div>
+            <h3
+              className="serif"
+              style={{
+                fontSize: '1.4rem',
+                fontWeight: 600,
+                color: 'var(--ink)',
+                marginBottom: 14,
+                lineHeight: 1.3,
+              }}
+            >
+              {coupon.title}
+            </h3>
+            <p
+              className="handwriting"
+              style={{
+                fontSize: '1.05rem',
+                lineHeight: 1.6,
+                color: 'var(--ink)',
+                marginBottom: 20,
+              }}
+            >
+              {coupon.detail}
+            </p>
+            <div
+              className="gift-card-tag"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '10px 16px',
+                background: 'linear-gradient(135deg, var(--blush), var(--rose))',
+                borderRadius: 50,
+                color: 'white',
+                fontSize: '0.85rem',
+                fontWeight: 500,
+                fontFamily: 'var(--font-hand-readable)',
+                boxShadow: '0 4px 14px -4px rgba(232,143,167,0.5)',
+              }}
+            >
+              <span style={{ fontFamily: 'var(--font-hand)' }}>From Vipin 💛</span>
+            </div>
           </motion.div>
         </AnimatePresence>
       )}
